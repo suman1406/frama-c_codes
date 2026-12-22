@@ -1,26 +1,47 @@
-# Frama-C and ACSL Exercises
+# Frama-C Codes
 
-Small C programs for practicing formal reasoning about conditionals, loops, arrays and function contracts using Frama-C. Comments with ACSL annotations describe assumptions, postconditions and loop invariants.
+This repository contains code examples and exercises for learning and practicing Frama-C, a framework for the static analysis of C programs. The exercises focus on fundamental programming concepts like control flow (if/else statements, loops) and C programming constructs, with the goal of verifying program correctness using Frama-C.
 
-## Repository structure
+## Repository Structure
 
-| Directory | Content |
-| --- | --- |
-| `If/Else/` | Six conditional-branch exercises |
-| `Lab/` | Five lab verification problems |
-| `Loop/` | Array doubling, bubble sort, maximum/search, swapping and sum calculations |
+- **If/Else**: Contains examples and exercises on conditional statements (`if`, `else if`, `else`).
+- **Lab**: A collection of lab-based questions designed to strengthen understanding of C programming and Frama-C verification techniques.
+- **Loop**: Focuses on loops, including exercises like summing elements in an array and other looping constructs in C.
 
-For example, `Loop/SumOfIntegers.c` specifies a nonnegative input, a formula for the return value and an invariant relating the accumulator to the loop position.
+## Prerequisites
 
-## Analysis workflow
+To run the code and verify it using Frama-C, you need to have the following installed:
 
-Install Frama-C and configure a compatible proof solver according to its documentation. From the repository root:
+- **Frama-C**: The main tool for analyzing C programs. Install it from [here](https://frama-c.com/).
+- **GCC (GNU Compiler Collection)**: For compiling and running C programs.
 
-```bash
-frama-c -wp Loop/SumOfIntegers.c
-frama-c -wp Loop/BubbleSort.c
-```
+## Usage
 
-Each exercise is independent. Inspect the generated proof obligations and solver results; the presence of ACSL annotations does not mean every obligation is discharged. Run the C compiler only as appropriate for examples that define an executable entry point.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/suman1406/frama-c_codes.git
+   ```
 
-This is a learning collection. Proof results, solver versions and runtime behavior were not revalidated in this documentation review.
+2. Navigate to any folder (e.g., `If/Else`, `Lab`, `Loop`) and choose the C file you want to analyze.
+
+3. Run Frama-C for static analysis:
+   ```bash
+   frama-c -wp your_file.c
+   ```
+
+4. Optionally, compile and run the C code using GCC:
+   ```bash
+   gcc your_file.c -o output_file
+   ./output_file
+   ```
+
+## Learning Outcomes
+
+- Develop a strong foundation in C programming concepts like conditionals and loops.
+- Use Frama-C to statically analyze C programs and verify their correctness.
+- Understand how to debug and improve program reliability through formal verification techniques.
+
+## Contributors
+
+- Suman Panigrahi
+- Sravani Oruganti
